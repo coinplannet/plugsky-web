@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="dark">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<meta name="robots" content="noindex,nofollow"/>
+<link rel="canonical" href="https://plugsky.com/app"/>
+<title>Plugsky Web App — Chat with every AI model, one API key</title>
+<meta name="description" content="The Plugsky web app: paste your own Plugsky API key and chat with every model in your browser. Your key stays in your browser and is sent only to api.plugsky.com."/>
+<meta name="theme-color" content="#0a0c10"/>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%235b8cff'/%3E%3Cstop offset='1' stop-color='%2327e0a3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E"/>
+<style>
+:root{--bg:#0a0c10;--panel:#10131a;--panel2:#161a24;--line:#232839;--txt:#e8ebf4;--mut:#9aa3b8;--acc:#5b8cff;--acc2:#27e0a3;--err:#ff6b6b;--radius:14px}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc2)}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header.top{display:flex;align-items:center;gap:12px;padding:10px 0 18px}
+.logo{width:36px;height:36px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#fff}
+header.top h1{font-size:19px;margin:0}
+header.top .sub{color:var(--mut);font-size:13px;margin:2px 0 0}
+header.top nav{margin-left:auto;display:flex;gap:14px;font-size:13px}
+header.top nav a{color:var(--mut);text-decoration:none}
+header.top nav a:hover{color:var(--txt)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.card h2{font-size:14px;margin:0 0 8px}
+.card p{color:var(--mut);font-size:13px;line-height:1.55;margin:6px 0}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+input[type=password],input[type=text],select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--txt);padding:10px 12px;font-size:14px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)}
+input.grow,select.grow{flex:1;min-width:200px}
+button{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#fff;font-weight:600;border-radius:10px;padding:10px 16px;font-size:14px;cursor:pointer}
+button.ghost{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+button:disabled{opacity:.5;cursor:default}
+.status{font-size:13px;margin-top:8px;min-height:18px}
+.status.ok{color:var(--acc2)}
+.status.err,.errbox{color:var(--err)}
+.errbox{background:rgba(255,107,107,.08);border:1px solid rgba(255,107,107,.35);border-radius:10px;padding:10px 12px;font-size:13px;line-height:1.5;display:none;margin-top:10px;white-space:pre-wrap;word-break:break-word}
+#chat{display:flex;flex-direction:column;gap:10px;min-height:220px}
+.msg{border-radius:12px;padding:10px 13px;font-size:14.5px;line-height:1.6;white-space:pre-wrap;word-break:break-word;max-width:92%}
+.msg.user{align-self:flex-end;background:#1b2742;border:1px solid #2a3a5f}
+.msg.assistant{align-self:flex-start;background:var(--panel2);border:1px solid var(--line)}
+.msg .served{display:block;margin-top:8px;font-size:11.5px;color:var(--mut);border-top:1px dashed var(--line);padding-top:6px}
+.empty{color:var(--mut);font-size:14px;text-align:center;padding:34px 10px;line-height:1.6}
+.composer{display:flex;gap:8px;align-items:flex-end}
+.composer textarea{flex:1;resize:vertical;min-height:46px;max-height:160px}
+.voice{display:flex;gap:10px;flex-wrap:wrap}
+.voice a{flex:1;min-width:230px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--txt)}
+.voice a b{display:block;font-size:14px;margin-bottom:3px}
+.voice a span{color:var(--mut);font-size:12.5px;line-height:1.45;display:block}
+.foot{color:var(--mut);font-size:12px;line-height:1.6;text-align:center;margin-top:8px}
+.kbd{font-size:11px;color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="logo">P</div>
+    <div>
+      <h1>Plugsky Web App</h1>
+      <p class="sub">Chat with every model on Plugsky — right in your browser, with your own API key.</p>
+    </div>
+    <nav>
+      <a href="/playground">Playground</a>
+      <a href="/docs">Docs</a>
+      <a href="/dashboard">Dashboard</a>
+    </nav>
+  </header>
+
+  <section class="card" id="keyCard">
+    <h2>1 · Your Plugsky API key</h2>
+    <div class="row">
+      <input type="password" id="keyInput" class="grow" placeholder="sk-live-…" autocomplete="off" spellcheck="false"/>
+      <button id="connectBtn" type="button">Connect</button>
+      <button id="forgetBtn" type="button" class="ghost">Forget key</button>
+    </div>
+    <p>Your key is stored <b>only</b> in this browser (localStorage) and is sent <b>only</b> to <code>api.plugsky.com</code>. This page makes no other network calls with it — no analytics, no plugsky.com proxy. Don’t have a key yet? <a href="/free-api-key">Get a free API key →</a> No signup wall: paste a key and chat.</p>
+    <div class="status" id="keyStatus"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · Model</h2>
+    <div class="row">
+      <select id="modelSelect" class="grow" disabled><option value="">Connect with your key to load models…</option></select>
+      <button id="newChatBtn" type="button" class="ghost">New chat</button>
+    </div>
+    <p id="modelMeta" class="kbd"></p>
+  </section>
+
+  <section class="card">
+    <div id="chat"><div class="empty" id="emptyState">Your conversation will appear here.<br/>Connect with your key, pick a model, and send a message.</div></div>
+    <div class="errbox" id="errBox"></div>
+  </section>
+
+  <section class="card">
+    <div class="composer">
+      <textarea id="msgInput" placeholder="Message… (Enter to send, Shift+Enter for a new line)" disabled></textarea>
+      <button id="sendBtn" type="button" disabled>Send</button>
+      <button id="stopBtn" type="button" class="ghost" style="display:none">Stop</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Prefer talking? Try Plugsky Voice</h2>
+    <div class="voice">
+      <a href="/features/voice-ai-api#voice-demo"><b>🎙️ Plugsky Voice — live demo</b><span>Talk to Plugsky out loud in the shipped voice demo and hear it answer in real time.</span></a>
+      <a href="/features/speech-to-text-api"><b>✍️ Plugsky Transcribe</b><span>Turn speech into text with the Plugsky transcription API — Arabic and many more languages.</span></a>
+    </div>
+  </section>
+
+  <p class="foot">Plugsky Web App · API base <code>https://api.plugsky.com/v1</code> · Prefer to self-host this UI? See the Open WebUI pack in the Plugsky agent-configs — one Docker command, preconfigured for Plugsky.<br/>Plugsky is aligned with SOC 2 and ISO 27001 practices but is not certified.</p>
+</div>
+
+<script>
+"use strict";
+var API = "https://api.plugsky.com/v1";
+var LS_KEY = "plugsky_app_key";
+var LS_MODEL = "plugsky_app_model";
+var history = [];
+var aborter = null;
+
+var $ = function(id){ return document.getElementById(id); };
+var keyInput = $("keyInput"), keyStatus = $("keyStatus"), modelSelect = $("modelSelect"),
+    modelMeta = $("modelMeta"), chatEl = $("chat"), errBox = $("errBox"),
+    msgInput = $("msgInput"), sendBtn = $("sendBtn"), stopBtn = $("stopBtn");
+
+function getKey(){ return (localStorage.getItem(LS_KEY) || "").trim(); }
+function setStatus(msg, cls){ keyStatus.textContent = msg || ""; keyStatus.className = "status" + (cls ? " " + cls : ""); }
+function showError(msg){ errBox.textContent = msg; errBox.style.display = "block"; }
+function hideError(){ errBox.style.display = "none"; errBox.textContent = ""; }
+
+function apiErrorMessage(data, fallback){
+  if (data && data.error && data.error.message) return data.error.message;
+  return fallback;
+}
+
+function loadModels(){
+  var key = getKey();
+  if (!key) { setStatus("No key saved yet — paste your key and press Connect, or get a free key.", ""); modelSelect.disabled = true; msgInput.disabled = true; sendBtn.disabled = true; return Promise.resolve(); }
+  setStatus("Loading models from api.plugsky.com…", "");
+  return fetch(API + "/models", { headers: { "Authorization": "Bearer " + key } })
+    .then(function(res){
+      return res.json().then(function(data){
+        if (!res.ok) throw new Error(apiErrorMessage(data, "Could not load models (HTTP " + res.status + "). Check your key and try again."));
+        var models = (data.data || []).filter(function(m){
+          if (!m.id) return false;
+          if (m.features && m.features.length) return m.features.indexOf("chat") !== -1;
+          if (m.modality && m.modality.length) return m.modality.indexOf("text") !== -1;
+          return true;
+        });
+        if (!models.length) models = data.data || [];
+        modelSelect.innerHTML = "";
+        models.forEach(function(m){
+          var o = document.createElement("option");
+          o.value = m.id; o.textContent = m.name || m.id;
+          o.setAttribute("data-meta", [m.id, m.context_window ? (Math.round(m.context_window/1024) + "K context") : ""].filter(Boolean).join(" · "));
+          modelSelect.appendChild(o);
+        });
+        var saved = localStorage.getItem(LS_MODEL);
+        if (saved && modelSelect.querySelector('option[value="' + CSS.escape(saved) + '"]')) modelSelect.value = saved;
+        modelSelect.disabled = false; msgInput.disabled = false; sendBtn.disabled = false;
+        updateModelMeta();
+        setStatus("Connected. Models loaded — you can chat now.", "ok");
+      });
+    })
+    .catch(function(e){ setStatus(e.message, "err"); modelSelect.disabled = true; msgInput.disabled = true; sendBtn.disabled = true; });
+}
+function updateModelMeta(){
+  var o = modelSelect.options[modelSelect.selectedIndex];
+  modelMeta.textContent = o ? (o.getAttribute("data-meta") || "") : "";
+  if (modelSelect.value) localStorage.setItem(LS_MODEL, modelSelect.value);
+}
+modelSelect.addEventListener("change", updateModelMeta);
+
+$("connectBtn").addEventListener("click", function(){
+  var k = keyInput.value.trim();
+  if (!k) { setStatus("Paste your Plugsky API key first — or get a free key.", "err"); return; }
+  localStorage.setItem(LS_KEY, k);
+  hideError();
+  loadModels();
+});
+$("forgetBtn").addEventListener("click", function(){
+  localStorage.removeItem(LS_KEY);
+  keyInput.value = "";
+  setStatus("Key removed from this browser.", "");
+  modelSelect.innerHTML = '<option value="">Connect with your key to load models…</option>';
+  modelSelect.disabled = true; msgInput.disabled = true; sendBtn.disabled = true;
+});
+$("newChatBtn").addEventListener("click", function(){
+  history = []; chatEl.innerHTML = ""; hideError();
+  var d = document.createElement("div"); d.className = "empty"; d.textContent = "New chat started."; chatEl.appendChild(d);
+});
+
+function addMsg(role, text){
+  var empty = $("emptyState"); if (empty) empty.remove();
+  var d = document.createElement("div");
+  d.className = "msg " + role;
+  var body = document.createElement("span"); body.textContent = text;
+  d.appendChild(body);
+  chatEl.appendChild(d);
+  chatEl.scrollTop = chatEl.scrollHeight;
+  window.scrollTo(0, document.body.scrollHeight);
+  return { box: d, body: body };
+}
+function setServed(box, servedModel, servedEngine, requestedModel){
+  var parts = [];
+  if (servedModel) parts.push("Served by " + servedModel + (servedEngine && servedEngine.indexOf("gpu-share/") === 0 ? " · GPU-Share engine" : ""));
+  if (servedEngine && (!servedModel || servedEngine.indexOf(servedModel) === -1)) parts.push("engine " + servedEngine);
+  if (requestedModel && servedModel && servedModel !== requestedModel) parts.push("requested " + requestedModel);
+  if (!parts.length) return;
+  var s = document.createElement("span"); s.className = "served"; s.textContent = parts.join(" · ");
+  box.appendChild(s);
+}
+
+function send(){
+  var key = getKey();
+  var text = msgInput.value.trim();
+  if (!key) { setStatus("Add your API key first — it takes a few seconds to get a free one.", "err"); return; }
+  if (!text || !modelSelect.value) return;
+  hideError();
+  var model = modelSelect.value;
+  history.push({ role: "user", content: text });
+  addMsg("user", text);
+  msgInput.value = "";
+  var view = addMsg("assistant", "");
+  var acc = "";
+  sendBtn.disabled = true; msgInput.disabled = true; stopBtn.style.display = "";
+  aborter = new AbortController();
+
+  fetch(API + "/chat/completions", {
+    method: "POST",
+    signal: aborter.signal,
+    headers: { "Authorization": "Bearer " + key, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: model, stream: true, messages: history.slice() })
+  }).then(function(res){
+    var servedModel = res.headers.get("x-plugsky-served-model");
+    var servedEngine = res.headers.get("x-plugsky-served-engine");
+    if (!res.ok) {
+      return res.json().then(function(data){ throw new Error(apiErrorMessage(data, "Request failed (HTTP " + res.status + ").")); });
+    }
+    var reader = res.body.getReader();
+    var decoder = new TextDecoder();
+    var buf = "";
+    function pump(){
+      return reader.read().then(function(r){
+        if (r.done) return;
+        buf += decoder.decode(r.value, { stream: true });
+        var idx;
+        while ((idx = buf.indexOf("\n\n")) !== -1) {
+          var raw = buf.slice(0, idx); buf = buf.slice(idx + 2);
+          raw.split("\n").forEach(function(line){
+            line = line.trim();
+            if (line.indexOf("data:") !== 0) return;
+            var payload = line.slice(5).trim();
+            if (payload === "[DONE]") return;
+            try {
+              var chunk = JSON.parse(payload);
+              var delta = chunk.choices && chunk.choices[0] && chunk.choices[0].delta;
+              if (delta && delta.content) { acc += delta.content; view.body.textContent = acc; }
+              if (chunk.model && !servedModel) servedModel = chunk.model;
+            } catch (e) { /* partial line, ignore */ }
+          });
+        }
+        window.scrollTo(0, document.body.scrollHeight);
+        return pump();
+      });
+    }
+    return pump().then(function(){
+      if (acc) history.push({ role: "assistant", content: acc });
+      if (!acc) view.body.textContent = "(empty reply)";
+      setServed(view.box, servedModel, servedEngine, model);
+    });
+  }).catch(function(e){
+    if (e && e.name === "AbortError") {
+      if (acc) { history.push({ role: "assistant", content: acc }); view.body.textContent = acc + "\n\n[stopped]"; }
+      else view.box.remove();
+    } else {
+      view.box.remove();
+      history.pop();
+      showError(e.message || "Something went wrong. Please try again.");
+    }
+  }).then(function(){
+    sendBtn.disabled = false; msgInput.disabled = false; stopBtn.style.display = "none"; aborter = null; msgInput.focus();
+  });
+}
+sendBtn.addEventListener("click", send);
+stopBtn.addEventListener("click", function(){ if (aborter) aborter.abort(); });
+msgInput.addEventListener("keydown", function(e){
+  if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(); }
+});
+
+/* Restore a previously saved key (this browser only) and load models. */
+(function init(){
+  var k = getKey();
+  if (k) { keyInput.value = k; loadModels(); }
+})();
+</script>
+</body>
+</html>

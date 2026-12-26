@@ -1,0 +1,22 @@
+# Plugsky + Open WebUI — one-command self-host pack
+# Usage:
+#   export PLUGSKY_API_KEY="sk-live-..."   # your own Plugsky key (or use a .env file)
+#   docker compose up -d
+# Then open http://localhost:3000 and create your local Open WebUI account.
+# Open WebUI is preconfigured to talk to the Plugsky API; models load from
+# GET https://api.plugsky.com/v1/models with your key.
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: plugsky-open-webui
+    ports:
+      - "${OPENWEBUI_PORT:-3000}:8080"
+    environment:
+      - OPENAI_API_BASE_URL=https://api.plugsky.com/v1
+      - OPENAI_API_KEY=${PLUGSKY_API_KEY:?Set PLUGSKY_API_KEY to your Plugsky API key first}
+      - WEBUI_NAME=Plugsky Web (Open WebUI)
+    volumes:
+      - open-webui:/app/backend/data
+    restart: unless-stopped
+volumes:
+  open-webui:
