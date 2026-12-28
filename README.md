@@ -29,6 +29,14 @@ Issues and pull requests are welcome. The client is intentionally a single
 self-contained `index.html` with no build step and no dependencies — please
 keep it that way, and never commit API keys or other secrets.
 
+
+## Links
+
+- Website: https://plugsky.com
+- Pricing: https://plugsky.com/pricing
+- API docs: https://plugsky.com/docs
+- Downloads: https://plugsky.com/downloads
+
 ## License
 
 MIT — Copyright (c) 2026 Plugsky Inc.
